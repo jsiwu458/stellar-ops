@@ -1,0 +1,4 @@
+# Optional: only the local helper (helper/stellar_helper.py) uses this, for live ENGINEERING
+# telemetry. The display, the helper's web server and the DSN relay need no packages.
+# Tested with psutil 5.9.0 and 7.2.2 on Python 3.8 and 3.13.
+psutil>=5.9,<8

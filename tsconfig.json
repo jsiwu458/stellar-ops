@@ -1,0 +1,14 @@
+{
+  "//": "Type check only (npm run check:types): the display stays plain JavaScript without a build step.",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "strict": false,
+    "noImplicitAny": false,
+    "skipLibCheck": true
+  },
+  "include": ["types/**/*.d.ts", "js/*.js"]
+}

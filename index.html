@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellar Ops</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="mode-calm">
+<div id="drift">
+<div id="app">
+
+  <!-- ============ HEADER ============ -->
+  <header class="hdr">
+    <div class="hdr-elbow frame f1"><span class="elbow-label" id="elbow-label">ARGO-7<br><b>OPS 01</b></span></div>
+    <div class="hdr-content">
+      <div class="cascade" id="cascade"></div>
+      <div class="title-block">
+        <div class="title" id="title">OPERATIONS</div>
+        <div class="subtitle"><span id="hdr-stardate">STARDATE —</span><span class="sep">◆</span><span id="hdr-loc">—</span></div>
+      </div>
+    </div>
+    <div class="hdr-bar">
+      <span class="seg frame f2 grow-3"></span>
+      <span class="seg frame f3 grow-1"><i id="hdr-bar-txt">OPS</i></span>
+      <span class="seg frame f4 grow-6"></span>
+      <span class="seg frame f1 end grow-1-4"></span>
+    </div>
+  </header>
+
+  <!-- ============ BODY ============ -->
+  <main class="bdy">
+    <div class="b-elbow-top frame f3"></div>
+    <div class="b-bar-top">
+      <span class="seg frame f2 grow-1-2"></span>
+      <span class="seg frame f1 grow-5"></span>
+      <span class="seg frame f4 grow-1"></span>
+      <span class="seg frame f2 end grow-2-5"></span>
+    </div>
+
+    <nav class="side" id="side">
+      <button class="pill frame f2 active" data-screen="bridge"><small>01</small>OPERATIONS</button>
+      <button class="pill frame f4" data-screen="cartography"><small>02</small>CARTOGRAPHY</button>
+      <button class="pill frame f1" data-screen="engineering"><small>03</small>ENGINEERING</button>
+      <button class="pill frame f3" data-screen="sensors"><small>04</small>SENSORS</button>
+      <button class="pill frame f2" data-screen="schematic"><small>05</small>SCHEMATIC</button>
+      <button class="pill frame f1" data-screen="comms"><small>06</small>COMMS</button>
+      <div class="pill spacer frame f4"><small id="side-num">47-0921</small></div>
+      <button class="pill frame f3" id="btn-alert" data-level="green" title="Cycle alert: green / yellow / red (keys Y, R, G)"><small>Y R G</small><span id="alert-label">ALERT</span></button>
+      <button class="pill frame f1" id="btn-mode"><small>M</small><span id="mode-label">CALM</span></button>
+      <button class="pill frame f3" id="btn-settings"><small>S</small>CONFIG</button>
+    </nav>
+
+    <div class="b-elbow-bot frame f1"></div>
+    <div class="b-bar-bot">
+      <span class="seg frame f4 grow-1"></span>
+      <span class="seg status grow-9" id="statusline">INITIALIZING</span>
+      <span class="seg frame f2 end grow-1-2"></span>
+    </div>
+
+    <!-- ============ SCREEN: OPERATIONS ============ -->
+    <section class="content screen" id="screen-bridge">
+
+      <div class="panel area-chrono">
+        <div class="ph"><span class="cap c-orange"></span><span class="pt">CHRONOMETRY</span><span class="pl"></span><span class="pc" id="tz-chip">TZ</span></div>
+        <div class="pb">
+          <div class="bigtime"><span id="clock-hm">--:--</span><span class="sec" id="clock-s">--</span><span class="ampm" id="clock-ampm"></span></div>
+          <div class="dateline" id="dateline">—</div>
+          <div class="kvgrid">
+            <div class="kv"><span class="k">UTC</span><span class="v" id="utc">—</span></div>
+            <div class="kv"><span class="k">STARDATE</span><span class="v" id="stardate">—</span></div>
+            <div class="kv"><span class="k">JD</span><span class="v" id="jd">—</span></div>
+            <div class="kv"><span class="k">LST</span><span class="v" id="lst">—</span></div>
+          </div>
+          <div class="meters" id="cycles"></div>
+        </div>
+      </div>
+
+      <div class="panel hero area-sweep">
+        <div class="ph"><span class="cap c-lilac"></span><span class="pt">SENSOR SWEEP · LOCAL SKY</span><span class="pl"></span><span class="pc live" id="sweep-chip">LIVE</span></div>
+        <div class="pb canvas-host"><canvas id="dome"></canvas></div>
+      </div>
+
+      <div class="panel area-sol">
+        <div class="ph"><span class="cap c-gold"></span><span class="pt">SOL</span><span class="pl"></span><span class="pc" id="sun-state">—</span></div>
+        <div class="pb">
+          <div class="kvgrid">
+            <div class="kv"><span class="k">ELEV</span><span class="v" id="sun-alt">—</span></div>
+            <div class="kv"><span class="k">AZ</span><span class="v" id="sun-az">—</span></div>
+            <div class="kv"><span class="k">RISE</span><span class="v" id="sunrise">—</span></div>
+            <div class="kv"><span class="k">SET</span><span class="v" id="sunset">—</span></div>
+            <div class="kv"><span class="k">DAY LEN</span><span class="v" id="daylen">—</span></div>
+            <div class="kv"><span class="k">DIST AU</span><span class="v" id="sun-dist">—</span></div>
+          </div>
+          <div class="season" id="season">—</div>
+          <div class="chart-host"><canvas id="profile"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel area-luna">
+        <div class="ph"><span class="cap c-blue"></span><span class="pt">LUNA</span><span class="pl"></span><span class="pc" id="moon-phase">—</span></div>
+        <div class="pb luna">
+          <div class="moon-host"><canvas id="moon"></canvas><div class="moon-illum" id="moon-illum">—</div></div>
+          <div class="kvgrid one">
+            <div class="kv"><span class="k">AGE</span><span class="v" id="moon-age">—</span></div>
+            <div class="kv"><span class="k">ELEV / AZ</span><span class="v" id="moon-altaz">—</span></div>
+            <div class="kv"><span class="k">RANGE</span><span class="v" id="moon-dist">—</span></div>
+            <div class="kv"><span class="k">MOONRISE</span><span class="v" id="moonrise">—</span></div>
+            <div class="kv"><span class="k">MOONSET</span><span class="v" id="moonset">—</span></div>
+            <div class="kv"><span class="k">NEXT FULL</span><span class="v" id="next-full">—</span></div>
+            <div class="kv"><span class="k">NEXT NEW</span><span class="v" id="next-new">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel area-planets">
+        <div class="ph"><span class="cap c-peach"></span><span class="pt">PLANETARY TRACKING</span><span class="pl"></span><span class="pc" id="planets-chip">—</span></div>
+        <div class="pb">
+          <table class="tbl" id="planets">
+            <thead><tr><th>BODY</th><th>ELEV</th><th>AZ</th><th>MAG</th><th>AU</th><th>STATUS</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel area-env">
+        <div class="ph"><span class="cap c-sky"></span><span class="pt">LOCAL ATMOSPHERE</span><span class="pl"></span><span class="pc" id="wx-chip">—</span></div>
+        <div class="pb">
+          <div class="wx-top"><span class="wx-temp" id="wx-temp">—</span><span class="wx-cond" id="wx-cond">AWAITING TELEMETRY</span></div>
+          <div class="kvgrid">
+            <div class="kv"><span class="k">HUMIDITY</span><span class="v" id="wx-hum">—</span></div>
+            <div class="kv"><span class="k">PRESSURE</span><span class="v" id="wx-press">—</span></div>
+            <div class="kv"><span class="k">WIND</span><span class="v" id="wx-wind">—</span></div>
+            <div class="kv"><span class="k">CLOUD</span><span class="v" id="wx-cloud">—</span></div>
+          </div>
+          <div class="obs">
+            <div class="obs-head"><span>OBSERVING CONDITIONS</span><b id="obs-label">—</b></div>
+            <div class="obs-bar"><i id="obs-fill"></i></div>
+            <div class="cloudfc" id="cloudfc"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel area-comms">
+        <div class="ph"><span class="cap c-orange"></span><span class="pt">COMMS / EVENT LOG</span><span class="pl"></span><span class="pc" id="log-chip">0</span></div>
+        <div class="pb"><ol class="log" id="log"></ol></div>
+      </div>
+
+      <div class="panel area-space">
+        <div class="ph"><span class="cap c-red"></span><span class="pt">SPACE WEATHER</span><span class="pl"></span><span class="pc" id="sw-chip">—</span></div>
+        <div class="pb compact">
+          <div class="kp">
+            <div class="kp-head"><span>PLANETARY K-INDEX</span><b id="kp-val">—</b></div>
+            <div class="kp-gauge" id="kp-gauge"></div>
+            <div class="kp-note" id="kp-note">—</div>
+          </div>
+          <div class="kvgrid">
+            <div class="kv"><span class="k">WIND</span><span class="v" id="sw-speed">—</span></div>
+            <div class="kv"><span class="k">IMF BZ</span><span class="v" id="sw-bz">—</span></div>
+          </div>
+          <div class="iss">
+            <div class="iss-head"><span>ISS · ZARYA</span><b id="iss-state">—</b></div>
+            <div class="kvgrid">
+              <div class="kv"><span class="k">EL / AZ</span><span class="v" id="iss-altaz">—</span></div>
+              <div class="kv"><span class="k">RANGE</span><span class="v" id="iss-range">—</span></div>
+              <div class="kv"><span class="k">SUB-PT</span><span class="v" id="iss-sub">—</span></div>
+              <div class="kv"><span class="k">ALTITUDE</span><span class="v" id="iss-alt">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ SCREEN: STELLAR CARTOGRAPHY ============ -->
+    <section class="content screen off" id="screen-cartography">
+      <div class="panel hero area-view">
+        <div class="ph"><span class="cap c-blue"></span><span class="pt">STELLAR CARTOGRAPHY · SURVEY</span><span class="pl"></span><span class="pc live" id="carto-chip">REAL TIME</span></div>
+        <div class="pb canvas-host"><canvas id="carto"></canvas></div>
+      </div>
+      <div class="panel area-target">
+        <div class="ph"><span class="cap c-orange"></span><span class="pt">TARGET</span><span class="pl"></span><span class="pc" id="t-class">—</span></div>
+        <div class="pb">
+          <div class="tname" id="t-name">—</div>
+          <div class="tsub" id="t-sub">—</div>
+          <div class="kvgrid one" id="t-rows"></div>
+        </div>
+      </div>
+      <div class="panel area-events">
+        <div class="ph"><span class="cap c-gold"></span><span class="pt">UPCOMING EVENTS</span><span class="pl"></span><span class="pc cool" id="ev-chip">—</span></div>
+        <div class="pb"><ol class="events" id="events"></ol></div>
+      </div>
+      <div class="panel area-tour">
+        <div class="ph"><span class="cap c-lilac"></span><span class="pt">SURVEY PATTERN</span><span class="pl"></span><span class="pc" id="tour-chip">AUTO</span></div>
+        <div class="pb"><ol class="tour" id="tour"></ol><div class="tour-foot" id="tour-foot">—</div></div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN: MAIN ENGINEERING ============ -->
+    <section class="content screen off" id="screen-engineering">
+      <div class="panel area-inj">
+        <div class="ph"><span class="cap c-orange"></span><span class="pt">INJECTOR ARRAY</span><span class="pl"></span><span class="pc" id="inj-chip">—</span></div>
+        <div class="pb"><div class="cpu-model" id="cpu-model">—</div><div class="cpu-cores" id="cpu-cores">—</div><div class="cores" id="cores"></div></div>
+      </div>
+      <div class="panel hero area-core">
+        <div class="ph"><span class="cap c-lilac"></span><span class="pt">PRIMARY CORE</span><span class="pl"></span><span class="pc" id="core-chip">—</span></div>
+        <div class="pb canvas-host"><canvas id="core"></canvas></div>
+      </div>
+      <div class="panel area-gpu">
+        <div class="ph"><span class="cap c-gold"></span><span class="pt">AUXILIARY CORE · GPU</span><span class="pl"></span><span class="pc" id="gpu-chip">—</span></div>
+        <div class="pb" id="gpu-body"></div>
+      </div>
+      <div class="panel area-mem">
+        <div class="ph"><span class="cap c-blue"></span><span class="pt">CONTAINMENT · MEMORY</span><span class="pl"></span><span class="pc" id="mem-chip">—</span></div>
+        <div class="pb mem">
+          <div class="ring-host"><canvas id="memring"></canvas></div>
+          <div class="kvgrid one">
+            <div class="kv"><span class="k">IN USE</span><span class="v" id="mem-used">—</span></div>
+            <div class="kv"><span class="k">AVAILABLE</span><span class="v" id="mem-free">—</span></div>
+            <div class="kv"><span class="k">CAPACITY</span><span class="v" id="mem-total">—</span></div>
+            <div class="kv"><span class="k">SWAP</span><span class="v" id="mem-swap">—</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel area-cool">
+        <div class="ph"><span class="cap c-sky"></span><span class="pt">COOLANT SYSTEM</span><span class="pl"></span><span class="pc" id="cool-chip">—</span></div>
+        <div class="pb" id="cool-body"></div>
+      </div>
+      <div class="panel area-disk">
+        <div class="ph"><span class="cap c-peach"></span><span class="pt">CARGO BAYS · STORAGE</span><span class="pl"></span><span class="pc" id="disk-chip">—</span></div>
+        <div class="pb" id="disk-body"></div>
+      </div>
+      <div class="panel area-net">
+        <div class="ph"><span class="cap c-sky"></span><span class="pt">PLASMA CONDUITS · NETWORK</span><span class="pl"></span><span class="pc" id="net-chip">—</span></div>
+        <div class="pb">
+          <div class="kvgrid">
+            <div class="kv"><span class="k">INBOUND</span><span class="v rx" id="net-rx">—</span></div>
+            <div class="kv"><span class="k">OUTBOUND</span><span class="v tx" id="net-tx">—</span></div>
+            <div class="kv"><span class="k">TOTAL IN</span><span class="v" id="net-trx">—</span></div>
+            <div class="kv"><span class="k">TOTAL OUT</span><span class="v" id="net-ttx">—</span></div>
+          </div>
+          <div class="chart-host"><canvas id="netgraph"></canvas></div>
+        </div>
+      </div>
+      <div class="panel area-proc">
+        <div class="ph"><span class="cap c-red"></span><span class="pt">SUBSYSTEM LOAD</span><span class="pl"></span><span class="pc" id="proc-chip">—</span></div>
+        <div class="pb"><table class="tbl" id="procs"><thead><tr><th>PROCESS</th><th>CPU</th><th>MEMORY</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN: LONG RANGE SENSORS ============ -->
+    <section class="content screen off" id="screen-sensors">
+      <div class="panel area-xray">
+        <div class="ph"><span class="cap c-orange"></span><span class="pt">X-RAY FLUX · 24H</span><span class="pl"></span><span class="pc" id="xray-chip">—</span></div>
+        <div class="pb">
+          <div class="kvgrid"><div class="kv"><span class="k">CURRENT</span><span class="v big" id="xray-now">—</span></div><div class="kv"><span class="k">24H PEAK</span><span class="v" id="xray-max">—</span></div></div>
+          <div class="chart-host"><canvas id="xray-cv"></canvas></div>
+        </div>
+      </div>
+      <div class="panel hero area-sun">
+        <div class="ph"><span class="cap c-gold"></span><span class="pt">LONG RANGE SENSORS · SOL</span><span class="pl"></span><span class="pc" id="sun-chip">—</span></div>
+        <div class="pb sun-pb">
+          <div class="sun-stage" id="sun-stage">
+            <svg class="sun-overlay" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="49" class="thin" />
+              <path d="M50 0v6M50 94v6M0 50h6M94 50h6" /><path class="thin" d="M50 44v12M44 50h12" />
+              <text x="50" y="4.6">N</text><text x="96.2" y="51.4">W</text><text x="50" y="99.2">S</text><text x="3.8" y="51.4">E</text>
+            </svg>
+            <div class="sun-scan"></div>
+            <div class="sun-nosig">NO SIGNAL</div>
+          </div>
+          <div class="sun-caption">
+            <div><b id="sun-ch">—</b><span id="sun-temp">—</span><small id="sun-what">—</small></div>
+            <div class="sun-meta"><span id="sun-dots"><i></i><i></i><i></i><i></i></span><span id="sun-loaded">—</span><span class="sun-prog"><i id="sun-progress"></i></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel area-scales">
+        <div class="ph"><span class="cap c-red"></span><span class="pt">NOAA SCALES</span><span class="pl"></span><span class="pc" id="scales-chip">—</span></div>
+        <div class="pb">
+          <div class="scales">
+            <div class="scale" id="scale-R"><span>RADIO BLACKOUT</span><b>—</b><em><i></i><i></i><i></i><i></i><i></i></em><small></small></div>
+            <div class="scale" id="scale-S"><span>RADIATION STORM</span><b>—</b><em><i></i><i></i><i></i><i></i><i></i></em><small></small></div>
+            <div class="scale" id="scale-G"><span>GEOMAG STORM</span><b>—</b><em><i></i><i></i><i></i><i></i><i></i></em><small></small></div>
+          </div>
+          <div class="kvgrid one">
+            <div class="kv"><span class="k">M-CLASS FLARE · NEXT 24H</span><span class="v" id="prob-m">—</span></div>
+            <div class="kv"><span class="k">X-CLASS FLARE · NEXT 24H</span><span class="v" id="prob-x">—</span></div>
+            <div class="kv"><span class="k">PROTON EVENT S1+</span><span class="v" id="prob-s">—</span></div>
+            <div class="kv"><span class="k">GEOMAG FORECAST</span><span class="v" id="prob-g">—</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel area-cycle">
+        <div class="ph"><span class="cap c-peach"></span><span class="pt">SUNSPOT CYCLE</span><span class="pl"></span><span class="pc" id="cycle-chip">—</span></div>
+        <div class="pb">
+          <div class="kv"><span class="k">MONTHLY SUNSPOT NUMBER</span><span class="v" id="cycle-now">—</span></div>
+          <div class="chart-host"><canvas id="cycle-cv"></canvas></div>
+        </div>
+      </div>
+      <div class="panel area-corona">
+        <div class="ph"><span class="cap c-blue"></span><span class="pt">CORONAGRAPH</span><span class="pl"></span><span class="pc" id="corona-chip">—</span></div>
+        <div class="pb"><div class="imgbox"><img id="corona-img" alt=""><span class="imgnote" id="corona-age"></span><span class="nosig-label">NO SIGNAL</span></div></div>
+      </div>
+      <div class="panel area-protons">
+        <div class="ph"><span class="cap c-lilac"></span><span class="pt">PROTON FLUX ≥10 MEV</span><span class="pl"></span><span class="pc" id="proton-chip">—</span></div>
+        <div class="pb">
+          <div class="kv"><span class="k">CURRENT</span><span class="v" id="proton-now">—</span></div>
+          <div class="chart-host"><canvas id="proton-cv"></canvas></div>
+        </div>
+      </div>
+      <div class="panel area-flares">
+        <div class="ph"><span class="cap c-gold"></span><span class="pt">RECENT FLARES</span><span class="pl"></span><span class="pc" id="flares-chip">—</span></div>
+        <div class="pb">
+          <div class="kv"><span class="k">LAST 7 DAYS</span><span class="v" id="flares-sum">—</span></div>
+          <ol class="flares" id="flare-list"></ol>
+        </div>
+      </div>
+      <div class="panel area-aurora">
+        <div class="ph"><span class="cap c-sky"></span><span class="pt">AURORA FORECAST</span><span class="pl"></span><span class="pc" id="aurora-chip">—</span></div>
+        <div class="pb aurora">
+          <div class="imgbox"><img id="aurora-img" alt=""><span class="nosig-label">NO SIGNAL</span></div>
+          <div class="aurora-local"><span class="k">PROBABILITY AT</span><small id="aurora-where">—</small><b id="aurora-local">—</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN: SHIP SCHEMATIC ============ -->
+    <section class="content screen off" id="screen-schematic">
+      <div class="panel hero area-ship">
+        <div class="ph"><span class="cap c-orange"></span><span class="pt">ARGO-7 · SYSTEMS SCHEMATIC</span><span class="pl"></span><span class="pc" id="ship-chip">—</span></div>
+        <div class="pb canvas-host"><canvas id="ship"></canvas></div>
+      </div>
+      <div class="panel area-timeline">
+        <div class="ph"><span class="cap c-gold"></span><span class="pt">MISSION TIMELINE · 24H</span><span class="pl"></span><span class="pc" id="tl-chip">—</span></div>
+        <div class="pb"><div class="strip-host"><canvas id="tl-strip"></canvas></div><ol class="timeline" id="timeline"></ol></div>
+      </div>
+      <div class="panel area-diag">
+        <div class="ph"><span class="cap c-blue"></span><span class="pt">SYSTEM DIAGNOSTICS</span><span class="pl"></span><span class="pc" id="diag-chip">—</span></div>
+        <div class="pb"><ol class="diag" id="diag"></ol></div>
+      </div>
+      <div class="panel area-adv">
+        <div class="ph"><span class="cap c-red"></span><span class="pt">ACTIVE ADVISORIES</span><span class="pl"></span><span class="pc" id="adv-chip">—</span></div>
+        <div class="pb"><ol class="advisories" id="advisories"></ol></div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN: COMMS (DEEP SPACE NETWORK) ============ -->
+    <section class="content screen off" id="screen-comms">
+      <div class="panel hero area-array">
+        <div class="ph"><span class="cap c-sky"></span><span class="pt">DEEP SPACE NETWORK · COMMS ARRAY</span><span class="pl"></span><span class="pc" id="dsn-chip">—</span></div>
+        <div class="pb canvas-host"><canvas id="dsn-cv"></canvas>
+          <div class="dsn-nosig" id="dsn-nosig" hidden><b>DSN FEED UNREACHABLE</b><span id="dsn-nosig-hint">—</span></div>
+        </div>
+      </div>
+      <div class="panel area-links">
+        <div class="ph"><span class="cap c-orange"></span><span class="pt">ACTIVE LINKS</span><span class="pl"></span><span class="pc" id="links-chip">—</span></div>
+        <div class="pb" id="dsn-links-wrap"><table class="tbl dsn" id="dsn-links"><thead><tr><th>SPACECRAFT</th><th>DISH</th><th>DOWN</th><th>UP</th><th>RANGE · LIGHT</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel area-net">
+        <div class="ph"><span class="cap c-lilac"></span><span class="pt">NETWORK STATUS</span><span class="pl"></span><span class="pc cool">DSN</span></div>
+        <div class="pb">
+          <div class="kvgrid one">
+            <div class="kv"><span class="k">DISHES ACTIVE</span><span class="v" id="dsn-dishes">—</span></div>
+            <div class="kv"><span class="k">DOWNLINKS</span><span class="v" id="dsn-down">—</span></div>
+            <div class="kv"><span class="k">TOTAL DOWNLINK</span><span class="v" id="dsn-total">—</span></div>
+            <div class="kv"><span class="k">UPLINKS</span><span class="v" id="dsn-up">—</span></div>
+          </div>
+          <div class="far"><span class="k">FARTHEST CONTACT</span><b id="dsn-far">—</b><small id="dsn-far-d">—</small></div>
+          <div class="dsn-sun" id="dsn-sun"></div>
+          <div class="dsn-age" id="dsn-age">—</div>
+        </div>
+      </div>
+      <div class="panel area-clog">
+        <div class="ph"><span class="cap c-gold"></span><span class="pt">COMMS LOG</span><span class="pl"></span><span class="pc">AOS / LOS</span></div>
+        <div class="pb"><ol class="dsn-log" id="dsn-log"></ol></div>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+
+<div id="redglow"></div>
+<div id="dim"></div>
+<div id="toast"></div>
+
+<dialog id="settings" class="modal" aria-labelledby="settings-title">
+  <div class="modal-box">
+    <div class="ph"><span class="cap c-orange"></span><span class="pt" id="settings-title">CONFIGURATION</span><span class="pl"></span><span class="cap r c-orange"></span></div>
+    <form id="settings-form" autocomplete="off">
+      <label>LOCATION NAME<input name="name" maxlength="24"></label>
+      <div class="row">
+        <label>LATITUDE °<input name="lat" type="number" step="0.0001" min="-90" max="90" required></label>
+        <label>LONGITUDE °<input name="lon" type="number" step="0.0001" min="-180" max="180" required></label>
+      </div>
+      <button type="button" class="pill-btn f3" id="btn-geo">USE DEVICE LOCATION</button>
+      <div class="row">
+        <label>CLOCK<select name="clock"><option value="24">24 HOUR</option><option value="12">12 HOUR</option></select></label>
+        <label>UNITS<select name="units"><option value="metric">METRIC</option><option value="imperial">IMPERIAL</option></select></label>
+      </div>
+      <div class="row">
+        <label>MODE<select name="mode"><option value="calm">CALM</option><option value="busy">BUSY</option></select></label>
+        <label>NIGHT DIMMING<select name="dim"><option value="auto">AUTO (SUN &lt; −6°)</option><option value="off">OFF</option><option value="on">ALWAYS</option></select></label>
+      </div>
+      <div class="row">
+        <label>SCREEN ROTATION<select name="rotate"><option value="0">OFF</option><option value="1">EVERY 1 MIN</option><option value="2">EVERY 2 MIN</option><option value="5">EVERY 5 MIN</option><option value="10">EVERY 10 MIN</option><option value="15">EVERY 15 MIN</option><option value="30">EVERY 30 MIN</option></select></label>
+        <label>POWER<select name="power"><option value="normal">NORMAL</option><option value="low">LOW POWER</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" name="helper"> LOCAL TELEMETRY HELPER (ENGINEERING · 127.0.0.1)</label>
+      <label class="check"><input type="checkbox" name="wake"> KEEP SCREEN AWAKE WHILE THIS PAGE IS VISIBLE</label>
+      <label class="check"><input type="checkbox" name="feeds"> LIVE FEEDS (NOAA SWPC · ISS · OPEN-METEO)</label>
+      <div class="actions">
+        <button type="button" class="pill-btn f4" id="btn-cancel">CANCEL</button>
+        <button type="submit" class="pill-btn f1">APPLY</button>
+      </div>
+      <p class="hint version">STELLAR OPS <span id="version"></span></p>
+      <p class="hint">KEYS: M MODE · P LOW POWER · W KEEP AWAKE · F FULLSCREEN · S CONFIG · 1–6 SCREENS · N NEXT · Y/R YELLOW/RED ALERT · G STAND DOWN · A TEST ALERT</p>
+    </form>
+  </div>
+</dialog>
+
+<script src="js/astro.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/feeds.js"></script>
+<script src="js/space.js"></script>
+<script src="js/telemetry.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/cartography.js"></script>
+<script src="js/engineering.js"></script>
+<script src="js/sensors.js"></script>
+<script src="js/vendor/satellite-5.0.0.min.js"></script>
+<script src="js/iss-pass.js"></script>
+<script src="js/schematic.js"></script>
+<script src="js/dsn.js"></script>
+<script src="js/comms.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
