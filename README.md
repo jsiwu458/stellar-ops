@@ -388,6 +388,7 @@ package.json    development tooling: lint and type check (npm run lint, npm run 
 KNOWN-ISSUES.md  bugs that are understood but not fixed yet
 LICENSE         MIT licence
 SECURITY.md     how to report a security problem
+.github/        issue forms and pull request template
 ```
 
 ## Data sources & credits

@@ -1,0 +1,36 @@
+name: Idea or feature request
+description: Suggest a new screen, data source, setting or improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. This is a hobby project, so there's no promise that a suggestion gets
+        built, but a clear description of what you'd like and why makes it much more likely.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you'd like the display to do or show.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What it would add for you, or what problem it solves.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data source
+      description: If it needs live data, which service would provide it? Free, without an API key and allowing browser access (CORS) is best.
+  - type: checkboxes
+    id: fits
+    attributes:
+      label: Project principles
+      description: See "What the project keeps" in CONTRIBUTING.md.
+      options:
+        - label: It works without a build step, runtime dependencies, tracking or required accounts.
+        - label: I'd be willing to open a pull request for it.
