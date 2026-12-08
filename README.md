@@ -1,25 +1,31 @@
 # Stellar Ops
 
-A starship-operations-style ambient display / screensaver driven by **real astronomy**.
-Plain HTML/CSS/JS — no build step, no install. Works offline (live feeds are optional).
+A starship-operations-style ambient display for a spare monitor, a wall screen or a kiosk, driven by
+**real astronomy** and live space data: the sky over your location, the ISS, the Sun and space
+weather from NOAA and NASA, and NASA's Deep Space Network talking to spacecraft.
+Plain HTML/CSS/JS — no build step, no install, no account. Works offline (live feeds are optional).
 
-**Version 2.1.2** · see [CHANGELOG.md](CHANGELOG.md) · development and releases: [CONTRIBUTING.md](CONTRIBUTING.md)
+**[Download the latest release](https://github.com/jsiwu458/stellar-ops/releases/latest)** and see
+[Quick start](#quick-start) · Version 2.1.2 · [CHANGELOG.md](CHANGELOG.md) · development and releases:
+[CONTRIBUTING.md](CONTRIBUTING.md)
+
+![Stellar Ops cycling through its six screens: operations, stellar cartography, main engineering, long range sensors, ship schematic and deep space comms](demo.webp)
 
 | 01 · OPERATIONS | 02 · STELLAR CARTOGRAPHY |
 | --- | --- |
-| ![Operations](preview.png) | ![Cartography](preview-cartography.png) |
+| ![Operations](preview.webp) | ![Cartography](preview-cartography.webp) |
 
 | 03 · MAIN ENGINEERING (sample telemetry) | 04 · LONG RANGE SENSORS |
 | --- | --- |
-| ![Engineering](preview-engineering.png) | ![Sensors](preview-sensors.png) |
+| ![Engineering](preview-engineering.webp) | ![Sensors](preview-sensors.webp) |
 
 | 05 · SHIP SCHEMATIC | 06 · DEEP SPACE COMMS |
 | --- | --- |
-| ![Schematic](preview-schematic.png) | ![Comms](preview-comms.png) |
+| ![Schematic](preview-schematic.webp) | ![Comms](preview-comms.webp) |
 
-Screenshots taken on 8 December 2026 with live data. The clock is set to an evening in Vienna with
-`?t=2026-12-14T18:30:00Z`; DEEP SPACE COMMS shows the live time. The ENGINEERING telemetry is sample
-data, not a real computer.
+Demo and screenshots taken on 8 December 2026 with live data; the demo shows a few seconds of each
+screen. The clock is set to an evening in Vienna with `?t=2026-12-14T18:30:00Z`; DEEP SPACE COMMS
+shows the live time. The ENGINEERING telemetry is sample data, not a real computer.
 
 Screens rotate automatically (default every 5 minutes, configurable or off).
 
