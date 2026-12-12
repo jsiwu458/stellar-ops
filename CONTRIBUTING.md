@@ -3,9 +3,9 @@
 Stellar Ops is a hobby project, looked after in spare time. Bug reports, ideas and pull requests
 are welcome, but there is no promised response time and no support.
 
-- **Bugs:** open an issue with what you did, what you expected and what you saw, plus browser,
-  operating system and how you started the display (helper, launcher or local file). A screenshot
-  helps.
+- **Bugs and ideas:** open an issue and pick *Bug report* or *Idea or feature request*; the form
+  asks for what's needed (for bugs: what you did, expected and saw, version, browser, operating
+  system and how you started the display). A screenshot helps.
 - **Security problems:** please don't open a public issue; see [SECURITY.md](SECURITY.md).
 - **Pull requests:** for anything larger than a small fix, open an issue first so we can agree on
   the approach. Branch from `develop` and target `develop`. Run the tests and checks below.

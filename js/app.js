@@ -45,7 +45,7 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms);
   }
 
-  const VERSION = '2.1.2';
+  const VERSION = '2.1.3';
   const bootAt = Date.now();
   // System setting "reduce motion" (live: follows changes without a reload). CSS handles its own
   // animations; canvas screens ask OPS.reducedMotion() before drawing fast or pulsing effects.

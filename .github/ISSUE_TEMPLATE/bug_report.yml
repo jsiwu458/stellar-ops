@@ -1,0 +1,84 @@
+name: Bug report
+description: Something shows wrong values, looks broken or doesn't work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Stellar Ops is a hobby project, so there is no promised
+        response time. **Security problems** don't belong here: see the repository's Security tab.
+
+        Before you report, please check [KNOWN-ISSUES.md](https://github.com/jsiwu458/stellar-ops/blob/main/KNOWN-ISSUES.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: The steps that lead to it. A `?t=` preview time helps if it depends on the date.
+      placeholder: |
+        1. Start with ./run.sh
+        2. Switch to screen 05
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Screen
+      multiple: true
+      options:
+        - 01 Operations
+        - 02 Stellar Cartography
+        - 03 Main Engineering
+        - 04 Long Range Sensors
+        - 05 Ship Schematic
+        - 06 Deep Space Comms
+        - Configuration dialog
+        - All / not screen-specific
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown at the bottom of the configuration dialog (press S).
+      placeholder: "2.1.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: start
+    attributes:
+      label: How you started the display
+      options:
+        - run.sh (Linux)
+        - run.bat (Windows)
+        - Helper started by hand (stellar_helper.py)
+        - index.html opened as a local file
+        - Other (please describe below)
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 146, Chromium 143, …
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Ubuntu 24.04, Windows 11, macOS 15, …
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot, console messages, helper output
+      description: |
+        Anything that helps: a screenshot, errors from the browser console (F12), or what the
+        helper printed. Please remove your coordinates if you don't want to share them.

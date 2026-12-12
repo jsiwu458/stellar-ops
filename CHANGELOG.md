@@ -7,6 +7,12 @@ Versions before 2.1.2 were developed in a private repository; their entries are 
 
 ## [Unreleased]
 
+## [2.1.3] — 2026-12-12
+
+No changes to the display. This release brings the project page up to date: an animated demo,
+a clearer introduction and lighter screenshots in the README, and forms for bug reports, ideas and
+pull requests.
+
 ## [2.1.2] — 2026-12-08
 
 ### Fixed
@@ -132,5 +138,6 @@ First release. A starship-style ambient display driven by real data, in plain HT
   fixed-address relay for NASA's DSN feed; auto-exits when the display closes.
 - Kiosk launchers for Linux (`run.sh`) and Windows (`run.bat`).
 
-[Unreleased]: https://github.com/jsiwu458/stellar-ops/compare/v2.1.2...develop
+[Unreleased]: https://github.com/jsiwu458/stellar-ops/compare/v2.1.3...develop
+[2.1.3]: https://github.com/jsiwu458/stellar-ops/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/jsiwu458/stellar-ops/releases/tag/v2.1.2
