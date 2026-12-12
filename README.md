@@ -6,7 +6,7 @@ weather from NOAA and NASA, and NASA's Deep Space Network talking to spacecraft.
 Plain HTML/CSS/JS — no build step, no install, no account. Works offline (live feeds are optional).
 
 **[Download the latest release](https://github.com/jsiwu458/stellar-ops/releases/latest)** and see
-[Quick start](#quick-start) · Version 2.1.2 · [CHANGELOG.md](CHANGELOG.md) · development and releases:
+[Quick start](#quick-start) · Version 2.1.3 · [CHANGELOG.md](CHANGELOG.md) · development and releases:
 [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ![Stellar Ops cycling through its six screens: operations, stellar cartography, main engineering, long range sensors, ship schematic and deep space comms](demo.webp)
